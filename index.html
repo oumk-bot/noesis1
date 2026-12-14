@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Noésis — Take your mind back</title>
+    <style>
+        :root {
+            --bg-color: #121214;
+            --surface-color: #1c1c1f;
+            --surface-hover: #26262a;
+            --text-primary: #f4f4f5;
+            --text-secondary: #a1a1aa;
+            --accent-color: #e07a5f;
+            --accent-hover: #d0694e;
+            --danger-color: #991b1b;
+            --success-color: #15803d;
+            --border-color: #2e2e32;
+            --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-family);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 20px 16px 80px 16px;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        header {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 16px;
+            margin-bottom: 18px;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 4px;
+        }
+
+        header h1 {
+            font-size: 1.65rem;
+            letter-spacing: -0.5px;
+            font-weight: 700;
+        }
+
+        .stats-pill {
+            font-size: 0.78rem;
+            color: var(--accent-color);
+            background: rgba(224, 122, 95, 0.12);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        header .subtitle {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+        }
+
+        .manifesto-quote {
+            font-style: italic;
+            font-size: 0.84rem;
+            line-height: 1.4;
+            color: var(--text-secondary);
+            margin-top: 14px;
+            padding: 8px 12px;
+            background-color: var(--surface-color);
+            border-left: 3px solid var(--accent-color);
+            border-radius: 0 6px 6px 0;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background-color: var(--surface-color);
+            padding: 4px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-color);
+        }
+
+        .tab-btn {
+            flex: 1;
+            background: none;
+            border: none;
+            padding: 10px 8px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            border-radius: 7px;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn.active {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.2s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 18px;
+        }
+
+        .section-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group select, textarea {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .form-group input:focus, .form-group select:focus, textarea:focus {
+            border-color: var(--accent-color);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 13px;
+            background-color: var(--accent-color);
+            border: none;
+            color: #ffffff;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: opacity 0.2s ease;
+            margin-top: 4px;
+        }
+
+        .btn:active {
+            opacity: 0.85;
+        }
+
+        .btn-secondary {
+            background-color: var(--surface-hover);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+        }
+
+        .btn-danger {
+            background-color: var(--danger-color);
+        }
+
+        .book-list-item {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            padding: 14px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .book-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .book-info h3 {
+            font-size: 0.98rem;
+            margin-bottom: 3px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .book-info p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .book-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .deadline-badge {
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 4px 8px;
+            border-radius: 20px;
+            background-color: #27272a;
+            color: var(--text-secondary);
+            white-space: nowrap;
+        }
+
+        .deadline-badge.overdue {
+            background-color: rgba(153, 27, 27, 0.3);
+            color: #fca5a5;
+            border: 1px solid #991b1b;
+        }
+
+        .deadline-badge.due-soon {
+            background-color: rgba(224, 122, 95, 0.2);
+            color: var(--accent-color);
+            border: 1px solid var(--accent-color);
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            cursor: pointer;
+            padding: 4px 6px;
+        }
+
+        .timer-box {
+            text-align: center;
+            padding: 24px 16px;
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            margin-bottom: 16px;
+        }
+
+        .active-book-label {
+            font-size: 0.85rem;
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .timer-display {
+            font-size: 3.6rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin: 12px 0;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .anchor-hint {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            margin-bottom: 18px;
+        }
+
+        .urge-feedback {
+            font-size: 0.85rem;
+            color: #fca5a5;
+            margin-top: 10px;
+            min-height: 20px;
+            font-weight: 500;
+        }
+
+        textarea {
+            height: 90px;
+            resize: vertical;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .stat-card {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        .journal-entry {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            padding: 14px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+        }
+
+        .journal-entry h4 {
+            font-size: 0.98rem;
+            margin-bottom: 8px;
+            color: var(--accent-color);
+        }
+
+        .journal-entry p {
+            margin-bottom: 8px;
+            font-size: 0.88rem;
+            line-height: 1.45;
+            color: var(--text-primary);
+        }
+
+        .journal-entry .meta {
+            font-size: 0.74rem;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border-color);
+            padding-top: 8px;
+            margin-top: 8px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            padding: 32px 16px;
+            background-color: var(--surface-color);
+            border-radius: 10px;
+            border: 1px dashed var(--border-color);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-top">
+            <h1>Noésis</h1>
+            <span class="stats-pill" id="header-minutes">0 min read</span>
+        </div>
+        <div class="subtitle">Take your mind back</div>
+        <div class="manifesto-quote">
+            “Logic, philosophy, and spirituality are our weapons. Books and discipline sharpen them.”
+        </div>
+    </header>
+
+    <nav class="nav-tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="books">My Books</button>
+        <button type="button" class="tab-btn" data-tab="read">Read</button>
+        <button type="button" class="tab-btn" data-tab="journal">Journal</button>
+    </nav>
+
+    <!-- MY BOOKS TAB -->
+    <section id="books-tab" class="tab-content active">
+        <div class="card">
+            <div class="section-title">Add a Book & Deadline</div>
+            <div class="form-group">
+                <label for="book-title">Book Title</label>
+                <input type="text" id="book-title" placeholder="e.g. Meditations">
+            </div>
+            <div class="form-group">
+                <label for="book-author">Author</label>
+                <input type="text" id="book-author" placeholder="e.g. Marcus Aurelius">
+            </div>
+            <div class="form-group">
+                <label for="book-deadline">Target Deadline</label>
+                <input type="date" id="book-deadline">
+            </div>
+            <button type="button" class="btn" id="add-book-btn">+ Add to My Books</button>
+        </div>
+
+        <div class="section-title">
+            <span>Reading List</span>
+            <span id="books-count" style="font-size: 0.8rem; color: var(--text-secondary);">0 active</span>
+        </div>
+        <div id="books-container"></div>
+    </section>
+
+    <!-- READ TAB -->
+    <section id="read-tab" class="tab-content">
+        <div id="setup-session" class="card">
+            <div class="section-title">Prepare Your Reading Anchor</div>
+            <p class="anchor-hint">Place your phone next to your book. It is now your attention guardian, not a feed.</p>
+            <div class="form-group">
+                <label for="active-book-select">Select Book</label>
+                <select id="active-book-select"></select>
+            </div>
+            <div class="form-group">
+                <label for="session-duration">Session Duration</label>
+                <select id="session-duration">
+                    <option value="15">15 minutes</option>
+                    <option value="25" selected>25 minutes (Deep Focus)</option>
+                    <option value="45">45 minutes</option>
+                </select>
+            </div>
+            <button type="button" class="btn" id="start-btn">Start Reading</button>
+        </div>
+
+        <div id="active-session" style="display: none;">
+            <div class="timer-box">
+                <div class="active-book-label" id="current-reading-title">Book Title</div>
+                <div class="timer-display" id="timer">25:00</div>
+                <p class="anchor-hint">Leave your phone untouched. Just read.</p>
+                <button type="button" class="btn btn-danger" id="urge-btn">
+                    I almost scrolled (<span id="urge-count">0</span>)
+                </button>
+                <div class="urge-feedback" id="urge-feedback"></div>
+            </div>
+            <button type="button" class="btn btn-secondary" id="finish-btn">Finish Early / Complete Session</button>
+        </div>
+
+        <div id="validate-section" class="card" style="display: none;">
+            <div class="section-title">Proof of Comprehension</div>
+            <p class="anchor-hint">Do not outsource your thinking. Articulate what your mind actually grasped.</p>
+            <div class="form-group">
+                <label for="key-idea">1. One Key Idea (in your own words)</label>
+                <textarea id="key-idea" placeholder="What is the core argument or insight you just read?"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="personal-question">2. One Personal Question or Critique</label>
+                <textarea id="personal-question" placeholder="What do you question, challenge, or want to apply?"></textarea>
+            </div>
+            <button type="button" class="btn" id="save-journal-btn">Save to Journal</button>
+        </div>
+    </section>
+
+    <!-- JOURNAL TAB -->
+    <section id="journal-tab" class="tab-content">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value" id="total-minutes">0m</div>
+                <div class="stat-label">Deep Reading</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="total-urges">0</div>
+                <div class="stat-label">Scrolls Resisted</div>
+            </div>
+        </div>
+        <div class="section-title">Comprehension Journal</div>
+        <div id="journal-container"></div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const defaultBooks = [
+                {
+                    id: 1,
+                    title: 'Meditations',
+                    author: 'Marcus Aurelius',
+                    deadline: new Date(Date.now() + 5 * 86400000).toISOString().split('T')[0]
+                },
+                {
+                    id: 2,
+                    title: 'The Shallows',
+                    author: 'Nicholas Carr',
+                    deadline: new Date(Date.now() + 12 * 86400000).toISOString().split('T')[0]
+                }
+            ];
+
+            let books = JSON.parse(localStorage.getItem('noesis_books_v2'));
+            if (!books || books.length === 0) {
+                books = defaultBooks;
+                localStorage.setItem('noesis_books_v2', JSON.stringify(books));
+            }
+
+            let journal = JSON.parse(localStorage.getItem('noesis_journal_v2')) || [];
+            let timerInterval = null;
+            let secondsLeft = 0;
+            let plannedSeconds = 0;
+            let urgeCount = 0;
+
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            function switchTab(tabName) {
+                tabButtons.forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.tab === tabName);
+                });
+                tabContents.forEach(section => {
+                    section.classList.toggle('active', section.id === `${tabName}-tab`);
+                });
+            }
+
+            tabButtons.forEach(btn => {
+                btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+            });
+
+            function setDefaultDeadline() {
+                const deadlineInput = document.getElementById('book-deadline');
+                const nextWeek = new Date(Date.now() + 7 * 86400000).toISOString().split('T')[0];
+                deadlineInput.value = nextWeek;
+            }
+
+            function renderBooks() {
+                const container = document.getElementById('books-container');
+                const countLabel = document.getElementById('books-count');
+                countLabel.textContent = `${books.length} active`;
+                container.innerHTML = '';
+
+                if (books.length === 0) {
+                    container.innerHTML = '<div class="empty-state">No books yet. Add a book and set a deadline above.</div>';
+                    return;
+                }
+
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+
+                books.forEach(book => {
+                    const deadline = new Date(book.deadline + 'T00:00:00');
+                    const diffDays = Math.ceil((deadline - today) / 86400000);
+
+                    let badgeClass = '';
+                    let badgeText = `D-${diffDays}`;
+                    if (diffDays < 0) {
+                        badgeClass = 'overdue';
+                        badgeText = 'Overdue';
+                    } else if (diffDays === 0) {
+                        badgeClass = 'due-soon';
+                        badgeText = 'Today';
+                    } else if (diffDays <= 3) {
+                        badgeClass = 'due-soon';
+                    }
+
+                    const item = document.createElement('div');
+                    item.className = 'book-list-item';
+                    item.innerHTML = `
+                        <div class="book-info">
+                            <h3>${escapeHtml(book.title)}</h3>
+                            <p>${escapeHtml(book.author || 'Unknown author')}</p>
+                        </div>
+                        <div class="book-actions">
+                            <span class="deadline-badge ${badgeClass}">${badgeText}</span>
+                            <button type="button" class="icon-btn" title="Remove book" data-id="${book.id}">✕</button>
+                        </div>
+                    `;
+                    item.querySelector('.icon-btn').addEventListener('click', () => removeBook(book.id));
+                    container.appendChild(item);
+                });
+            }
+
+            function populateBookSelect() {
+                const select = document.getElementById('active-book-select');
+                select.innerHTML = '';
+                if (books.length === 0) {
+                    select.innerHTML = '<option value="Personal Reading">Personal Reading</option>';
+                    return;
+                }
+                books.forEach(book => {
+                    const opt = document.createElement('option');
+                    opt.value = book.title;
+                    opt.textContent = book.title;
+                    select.appendChild(opt);
+                });
+            }
+
+            function addBook() {
+                const titleInput = document.getElementById('book-title');
+                const authorInput = document.getElementById('book-author');
+                const deadlineInput = document.getElementById('book-deadline');
+
+                const title = titleInput.value.trim();
+                const author = authorInput.value.trim();
+                const deadline = deadlineInput.value;
+
+                if (!title) {
+                    titleInput.focus();
+                    return;
+                }
+
+                books.unshift({
+                    id: Date.now(),
+                    title,
+                    author,
+                    deadline: deadline || new Date(Date.now() + 7 * 86400000).toISOString().split('T')[0]
+                });
+
+                localStorage.setItem('noesis_books_v2', JSON.stringify(books));
+                titleInput.value = '';
+                authorInput.value = '';
+                setDefaultDeadline();
+                renderBooks();
+                populateBookSelect();
+            }
+
+            function removeBook(id) {
+                books = books.filter(b => b.id !== id);
+                localStorage.setItem('noesis_books_v2', JSON.stringify(books));
+                renderBooks();
+                populateBookSelect();
+            }
+
+            document.getElementById('add-book-btn').addEventListener('click', addBook);
+
+            function updateTimerDisplay() {
+                const mins = Math.floor(secondsLeft / 60);
+                const secs = secondsLeft % 60;
+                document.getElementById('timer').textContent =
+                    `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            }
+
+            document.getElementById('start-btn').addEventListener('click', () => {
+                const mins = parseInt(document.getElementById('session-duration').value, 10);
+                const bookTitle = document.getElementById('active-book-select').value;
+
+                plannedSeconds = mins * 60;
+                secondsLeft = plannedSeconds;
+                urgeCount = 0;
+
+                document.getElementById('current-reading-title').textContent = bookTitle;
+                document.getElementById('urge-count').textContent = '0';
+                document.getElementById('urge-feedback').textContent = '';
+
+                document.getElementById('setup-session').style.display = 'none';
+                document.getElementById('validate-section').style.display = 'none';
+                document.getElementById('active-session').style.display = 'block';
+
+                updateTimerDisplay();
+
+                clearInterval(timerInterval);
+                timerInterval = setInterval(() => {
+                    secondsLeft--;
+                    updateTimerDisplay();
+                    if (secondsLeft <= 0) {
+                        clearInterval(timerInterval);
+                        completeSession();
+                    }
+                }, 1000);
+            });
+
+            document.getElementById('urge-btn').addEventListener('click', () => {
+                urgeCount++;
+                document.getElementById('urge-count').textContent = String(urgeCount);
+                document.getElementById('urge-feedback').textContent =
+                    `Urge #${urgeCount} intercepted. Put the phone down and return to the page.`;
+            });
+
+            function completeSession() {
+                clearInterval(timerInterval);
+                document.getElementById('active-session').style.display = 'none';
+                document.getElementById('validate-section').style.display = 'block';
+            }
+
+            document.getElementById('finish-btn').addEventListener('click', completeSession);
+
+            document.getElementById('save-journal-btn').addEventListener('click', () => {
+                const keyIdeaInput = document.getElementById('key-idea');
+                const questionInput = document.getElementById('personal-question');
+                const keyIdea = keyIdeaInput.value.trim();
+                const question = questionInput.value.trim();
+
+                if (!keyIdea) {
+                    keyIdeaInput.focus();
+                    return;
+                }
+
+                const elapsedSeconds = Math.max(60, plannedSeconds - secondsLeft);
+                const minutesRead = Math.max(1, Math.round(elapsedSeconds / 60));
+
+                journal.unshift({
+                    id: Date.now(),
+                    date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+                    book: document.getElementById('active-book-select').value,
+                    minutes: minutesRead,
+                    urges: urgeCount,
+                    keyIdea,
+                    question
+                });
+
+                localStorage.setItem('noesis_journal_v2', JSON.stringify(journal));
+
+                keyIdeaInput.value = '';
+                questionInput.value = '';
+                document.getElementById('validate-section').style.display = 'none';
+                document.getElementById('setup-session').style.display = 'block';
+
+                renderJournal();
+                switchTab('journal');
+            });
+
+            function renderJournal() {
+                const container = document.getElementById('journal-container');
+                let totalMinutes = 0;
+                let totalUrges = 0;
+
+                journal.forEach(item => {
+                    totalMinutes += item.minutes || 0;
+                    totalUrges += item.urges || 0;
+                });
+
+                document.getElementById('header-minutes').textContent = `${totalMinutes} min read`;
+                document.getElementById('total-minutes').textContent = `${totalMinutes}m`;
+                document.getElementById('total-urges').textContent = String(totalUrges);
+
+                container.innerHTML = '';
+                if (journal.length === 0) {
+                    container.innerHTML = '<div class="empty-state">Complete a reading session and write your key idea to fill your journal.</div>';
+                    return;
+                }
+
+                journal.forEach(entry => {
+                    const card = document.createElement('div');
+                    card.className = 'journal-entry';
+                    card.innerHTML = `
+                        <h4>${escapeHtml(entry.book)}</h4>
+                        <p><strong>Key Idea:</strong> ${escapeHtml(entry.keyIdea)}</p>
+                        ${entry.question ? `<p><strong>Question / Critique:</strong> ${escapeHtml(entry.question)}</p>` : ''}
+                        <div class="meta">
+                            <span>${entry.date} • ${entry.minutes} min</span>
+                            <span>Scrolls resisted: ${entry.urges}</span>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+            }
+
+            function escapeHtml(str) {
+                return String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            setDefaultDeadline();
+            renderBooks();
+            populateBookSelect();
+            renderJournal();
+        });
+    </script>
+</body>
+</html>
